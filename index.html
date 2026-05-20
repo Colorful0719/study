@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>幼教課程模式期中複習</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">期中考複習題庫</p>
+        <h1>幼教課程模式練習站</h1>
+      </div>
+      <div class="score-pill" aria-live="polite">
+        <span id="scoreText">0 / 0</span>
+        <span>答對</span>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="settings-panel" aria-label="練習設定">
+        <section>
+          <h2>練習設定</h2>
+          <label>
+            章節
+            <select id="categorySelect"></select>
+          </label>
+          <label>
+            題型
+            <select id="typeSelect">
+              <option value="all">全部題型</option>
+              <option value="concept">概念辨識</option>
+              <option value="scenario">情境應用</option>
+              <option value="compare">比較分析</option>
+              <option value="matching">配合題</option>
+              <option value="essay">申論題</option>
+            </select>
+          </label>
+          <label>
+            題數
+            <select id="countSelect">
+              <option value="10">10 題</option>
+              <option value="20" selected>20 題</option>
+              <option value="30">30 題</option>
+              <option value="999">全部</option>
+            </select>
+          </label>
+          <label>
+            提示
+            <select id="hintSelect">
+              <option value="free" selected>可自由查看</option>
+              <option value="afterAttempt">作答後才可查看</option>
+              <option value="off">關閉提示</option>
+            </select>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="shuffleOptions" checked />
+            選項隨機排序
+          </label>
+          <button id="startBtn" class="primary-btn" type="button">開始練習</button>
+        </section>
+
+        <section class="quick-stats">
+          <h2>進度</h2>
+          <div class="meter" aria-hidden="true">
+            <span id="progressBar"></span>
+          </div>
+          <p id="progressText">尚未開始</p>
+          <button id="resetBtn" class="ghost-btn" type="button">重設紀錄</button>
+        </section>
+      </aside>
+
+      <section class="quiz-panel" aria-live="polite">
+        <div id="emptyState" class="empty-state">
+          <h2>從左側選擇題庫設定</h2>
+          <p>題目依台灣教檢、教甄常見取向設計，包含概念、情境與模式比較。</p>
+        </div>
+
+        <article id="questionView" class="question-view hidden">
+          <div class="question-meta">
+            <span id="categoryTag"></span>
+            <span id="typeTag"></span>
+            <span id="questionIndex"></span>
+          </div>
+          <h2 id="questionText"></h2>
+          <div id="optionList" class="option-list"></div>
+          <div id="hintBox" class="hint-box hidden"></div>
+          <div id="explainBox" class="explain-box hidden"></div>
+          <div class="action-row">
+            <button id="hintBtn" class="secondary-btn" type="button">提示</button>
+            <button id="answerBtn" class="secondary-btn" type="button">看解析</button>
+            <button id="nextBtn" class="primary-btn" type="button">下一題</button>
+          </div>
+        </article>
+
+        <article id="resultView" class="result-view hidden">
+          <h2>練習完成</h2>
+          <p id="resultSummary"></p>
+          <div id="reviewList" class="review-list"></div>
+          <div class="action-row">
+            <button id="againBtn" class="primary-btn" type="button">再練一次</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>依使用者提供之課堂 PDF 內容整理，供考前自我測驗使用。</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
